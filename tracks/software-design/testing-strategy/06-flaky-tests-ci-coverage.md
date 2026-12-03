@@ -73,7 +73,7 @@ flowchart LR
     defaults: { run: { working-directory: tracks/software-design/testing-strategy/examples } }
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with: { enable-cache: true }
       - run: uv sync --locked
       - run: uv run ruff check .

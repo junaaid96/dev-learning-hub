@@ -7,6 +7,7 @@
 // Compile: g++ -std=c++17 -O2 graph_bfs_shortest_path.cpp -o bfs_shortest
 // Run:     ./bfs_shortest
 
+#include <algorithm>
 #include <iostream>
 #include <vector>
 #include <queue>

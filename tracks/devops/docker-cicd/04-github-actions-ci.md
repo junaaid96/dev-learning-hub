@@ -62,7 +62,7 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python }}
           enable-cache: true
@@ -90,6 +90,8 @@ Equivalents for other stacks used in this hub:
       - run: npm ci
       - run: npm test && npm run build
 ```
+
+> **Version tags.** Most official actions publish a moving major tag (`actions/checkout@v7`). Some projects publish only immutable full versions: `astral-sh/setup-uv@v10` fails with *unable to find version*, while `@v10.4.2` works. Check the action's tags, and let Dependabot keep pins current.
 
 ## Monorepos: run only what changed
 
