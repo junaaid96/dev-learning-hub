@@ -105,7 +105,7 @@ export const tracks = [
     isNew: true, code: { '.py': 'python', '.java': 'java', '.ts': 'ts' } },
   { dir: 'tracks/software-design/system-design', title: 'System Design Fundamentals', icon: '🌐', level: 'Intermediate → Advanced',
     tech: 'Capacity math · caching · queues · sharding', summary: 'Estimation, scaling, caching, databases, messaging, consistency and 4 full case studies with numbers.',
-    isNew: true, code: {} },
+    isNew: true, code: { '.py': 'python' } },
 
   // ---------- DevOps (new) ----------
   { dir: 'tracks/devops/docker-cicd', title: 'Docker, CI/CD & Deployment', icon: '🐳', level: 'Beginner → Intermediate',
