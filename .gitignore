@@ -11,3 +11,8 @@ __pycache__/
 .pytest_cache/
 test-results/
 playwright-report/
+.hypothesis/
+.coverage
+coverage.xml
+.ruff_cache/
+.mypy_cache/
