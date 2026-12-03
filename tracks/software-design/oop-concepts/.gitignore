@@ -1,0 +1,8 @@
+.vscode
+*.exe
+input.txt
+output.txt
+*.out
+.DS_Store
+build/
+target/
