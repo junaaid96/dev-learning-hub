@@ -1,5 +1,7 @@
 # FastAPI Todo App — Code Walkthrough
 
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `learning_while_doing_crud` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/backend/fastapi-crud`).
+
 > A beginner-friendly, full-stack Todo app built with **FastAPI** (Python backend) and **Vanilla JavaScript** (frontend).  
 > Read `SETUP.md` to get it running. Read `CONCEPTS.md` to understand the web fundamentals behind it.
 

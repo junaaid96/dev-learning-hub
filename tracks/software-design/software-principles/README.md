@@ -1,6 +1,8 @@
 # software_principle
 
-[![CI](https://github.com/junaaid96/software_principle/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/software_principle/actions/workflows/ci.yml)
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `software_principle` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/software-design/software-principles`).
+
+[![CI](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
@@ -9,12 +11,13 @@ A hands-on curriculum for **software engineering principles, object-oriented des
 Every topic has a concept guide covering what it is, why it matters, when to use it, intuition, trade-offs, common mistakes and interview questions. Code topics show a **BAD** version next to a **GOOD** one, and tests prove the behaviour.
 
 ## Website
-📖 Read the guides online at **https://junaaid96.github.io/software_principle/**, with search, dark mode, rendered diagrams and the Java sources inline. The site is built from this repo's Markdown (see [`website/`](website)).
+
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/software-design/software-principles/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Quick start
 ```bash
-git clone https://github.com/junaaid96/software_principle.git
-cd software_principle
+git clone https://github.com/junaaid96/dev-learning-hub.git
+cd dev-learning-hub/tracks/software-design/software-principles
 ./mvnw verify            # compiles everything and runs all tests (JDK 21+ required)
 java -cp target/classes dev.junaidul.principles.solid.Lsp   # run any example's main()
 ```
@@ -60,9 +63,6 @@ software_principle/
 ├── src/test/java/dev/junaidul/principles/<topic>/   # JUnit 5 tests for each example
 ├── docs/diagrams/                     # Mermaid diagrams (OOAD case study, learning map)
 ├── docs/adr/                          # Architecture Decision Records + template
-├── .github/workflows/ci.yml           # build + test on every push / PR
-├── .github/workflows/pages.yml        # builds and deploys the docs website
-├── website/                           # VitePress docs site (generated from the Markdown)
 ├── CONTRIBUTING.md
 └── LICENSE (MIT)
 ```
@@ -74,4 +74,4 @@ software_principle/
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome.
 
 ## License
-[MIT](LICENSE)
+[MIT](../../../LICENSE)

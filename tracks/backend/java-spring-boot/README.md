@@ -1,14 +1,17 @@
 # Java Spring Boot Mastery
 
-[![CI](https://github.com/junaaid96/java-spring-boot-mastery/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/java-spring-boot-mastery/actions/workflows/ci.yml)
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `java-spring-boot-mastery` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/backend/java-spring-boot`).
+
+[![CI](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-orange)
 ![Spring Boot 4.1](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../LICENSE)
 
 One repo to go from core Java to a production-style Spring Boot 4 API. Every source file has line-by-line learning comments. Every module has a README with concepts, the **most asked interview questions**, best practices and common pitfalls.
 
 ## Website
-📖 Read the modules online at **https://junaaid96.github.io/java-spring-boot-mastery/**, with search, dark mode and every module's Java source inline. The site is built from this repo's Markdown (see [`website/`](website)).
+
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/backend/java-spring-boot/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Study order
 | # | Module | You will learn |
@@ -37,8 +40,6 @@ Java 25 (LTS) · Spring Boot 4.1.2 · Spring Framework 7 · Jakarta EE 11 · Jac
 ```
 ├── 01-java-core/ … 06-spring-boot/   one Maven module per topic
 ├── docs/BEST_PRACTICES.md
-├── website/                          VitePress docs site (GitHub Pages)
-├── .github/workflows/ci.yml          JDK 25 build + tests + Docker image build
 └── pom.xml                           reactor POM (Spring Boot parent manages versions)
 ```
 
@@ -46,6 +47,6 @@ Java 25 (LTS) · Spring Boot 4.1.2 · Spring Framework 7 · Jakarta EE 11 · Jac
 This repository was formerly named `exploring-servlet-spring-mvc-spring-boot` (old links redirect here). It merges the earlier `exploring_java` and `java_collection_framework` repositories plus the original Servlet / Spring MVC / Spring Boot demos (XML config, Java config, JDBC, Spring Data JPA/REST, Security, AOP, JobApp), rewritten for Java 25 and Spring Boot 4.
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](../../../LICENSE).
 
-Clone: `git clone https://github.com/junaaid96/java-spring-boot-mastery.git`
+Clone: `git clone https://github.com/junaaid96/dev-learning-hub.git && cd dev-learning-hub/tracks/backend/java-spring-boot`

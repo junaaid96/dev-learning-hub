@@ -1,5 +1,0 @@
-node_modules/
-content/
-.vitepress/dist/
-.vitepress/cache/
-.vitepress/sidebar.generated.json

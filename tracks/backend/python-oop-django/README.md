@@ -1,5 +1,7 @@
 # Python OOP CLI Projects
 
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `python-oop-cli-projects` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/backend/python-oop-django`).
+
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue)
 ![Django 6](https://img.shields.io/badge/django-6.x-092e20)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -7,7 +9,8 @@
 16 projects: 15 laddered command-line (CLI) projects for learning object-oriented (and functional) Python, from a first class to layered, tested applications, plus a Django + Django REST Framework (DRF) capstone. Each project has heavily commented source, tests and a list of exercises. The `docs/` folder has a concept guide for each topic, advanced Python guides, a full [Django & DRF track](docs/django/README.md) and interview Q&A.
 
 ## Website
-Read everything as a searchable site: **[junaaid96.github.io/python-oop-cli-projects](https://junaaid96.github.io/python-oop-cli-projects/)** (guides, the Django & DRF track and every project with its source). It is built from this repo's Markdown by [`website/`](website/README.md) and deployed on each push to `main`.
+
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/backend/python-oop-django/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Table of contents
 - [Website](#website)
@@ -26,8 +29,8 @@ Read everything as a searchable site: **[junaaid96.github.io/python-oop-cli-proj
 Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/junaaid96/python-oop-cli-projects.git
-cd python-oop-cli-projects
+git clone https://github.com/junaaid96/dev-learning-hub.git
+cd dev-learning-hub/tracks/backend/python-oop-django
 uv sync                 # creates .venv with the projects and dev tools
 uv run banking          # run any project by its command name
 uv run pytest           # run all tests
@@ -136,4 +139,4 @@ This repo merges three earlier practice repos, with their full git history kept 
 - `ticket-booking-system` → rewritten as [04 Ticket Booking](projects/04_ticket_booking)
 
 ## License
-[MIT](LICENSE) © 2026 Md. Junaidul Islam
+[MIT](../../../LICENSE) © 2026 Md. Junaidul Islam

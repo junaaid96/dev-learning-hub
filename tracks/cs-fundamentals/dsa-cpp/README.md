@@ -1,10 +1,12 @@
 # learning-dsa — C++ Data Structures & Algorithms
 
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `learning-dsa` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/cs-fundamentals/dsa-cpp`).
+
 A structured, self-checking C++17 resource for learning DSA for interviews and competitive programming. Every topic folder has a **concept guide** (`README.md`) and small, heavily commented `.cpp` files. Each file states the problem, the idea, time/space complexity and a link to a real judge problem (LeetCode / Codeforces / CSES / GfG), and its `main()` verifies itself with `assert`.
 
 ## Website
 
-Browse every guide, C++ solution and the XPSC tracker with search and dark mode at **[junaaid96.github.io/learning-dsa](https://junaaid96.github.io/learning-dsa/)**. The site is built from this repo's Markdown by [`website/`](website/) and redeploys on every push to `main`.
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/cs-fundamentals/dsa-cpp/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Quick start
 
@@ -106,4 +108,4 @@ For every topic: read the guide → read and run the example files → solve Eas
 
 ## License
 
-[MIT](LICENSE) © 2026 Md. Junaidul Islam
+[MIT](../../../LICENSE) © 2026 Md. Junaidul Islam

@@ -1,5 +1,7 @@
 # React & Next.js Learning Path
 
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `react-nextjs-learning` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/frontend/javascript-react-nextjs`).
+
 A hands-on path from **modern JavaScript** through **TypeScript** and **React 19** to **Next.js 16**. Every lesson has a concept guide, commented runnable code, tests, interview questions and exercises.
 
 | Stack | Version |
@@ -13,7 +15,7 @@ A hands-on path from **modern JavaScript** through **TypeScript** and **React 19
 
 ## Website
 
-Read every lesson, with its source and tests embedded, plus search and dark mode at **[junaaid96.github.io/react-nextjs-learning](https://junaaid96.github.io/react-nextjs-learning/)**. The site is built from this repo's Markdown by [`website/`](website/) and redeploys on every push to `main`. The `legacy/` folder is not part of the site.
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/frontend/javascript-react-nextjs/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Quick start
 
@@ -54,4 +56,4 @@ NN-topic/
 
 ## License
 
-[MIT](LICENSE) © 2026 Md. Junaidul Islam
+[MIT](../../../LICENSE) © 2026 Md. Junaidul Islam

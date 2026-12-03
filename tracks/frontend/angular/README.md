@@ -1,12 +1,14 @@
 # Angular Fundamentals Lessons
 
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `angular-fundamentals-lessons` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/frontend/angular`).
+
 Hands-on lesson workspace for learning modern Angular, upgraded to **Angular 22** (standalone components, signals, zoneless change detection, built-in control flow, esbuild/Vite tooling and Vitest).
 
 > Learning code based on the Frontend Masters course [Angular Fundamentals](https://frontendmasters.com/courses/angular-fundamentals/) by Mark Thompson. The lesson exercises and instructions come from that course material; this repo contains my coursework plus an upgrade to the latest Angular and extra concept notes.
 
 ## Website
 
-Read every lesson, with its concept guide and source, as a searchable site: **[junaaid96.github.io/angular-fundamentals-lessons](https://junaaid96.github.io/angular-fundamentals-lessons/)**. It is built from this repo's Markdown by [`website/`](website/README.md) and deployed on each push to `main`.
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/frontend/angular/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Prerequisites
 
@@ -17,8 +19,8 @@ Read every lesson, with its concept guide and source, as a searchable site: **[j
 ## Getting started
 
 ```bash
-git clone https://github.com/junaaid96/angular-fundamentals-lessons.git
-cd angular-fundamentals-lessons
+git clone https://github.com/junaaid96/dev-learning-hub.git
+cd dev-learning-hub/tracks/frontend/angular
 npm install
 npx ng serve 01-hello-angular   # open http://localhost:4200
 ```
@@ -80,4 +82,4 @@ Work through the lessons in order. Each lesson README has the exercise steps and
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../../../LICENSE)

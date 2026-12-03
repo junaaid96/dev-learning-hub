@@ -1,7 +1,9 @@
 # Object-Oriented Programming Concepts — from Basics to Design
 
-[![CI](https://github.com/junaaid96/oop-concepts/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/oop-concepts/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+> **Part of [dev-learning-hub](https://github.com/junaaid96/dev-learning-hub).** This track was the standalone `oop-concepts` repository until December 2026, when it was merged here with its full git history (`git log -- tracks/software-design/oop-concepts`).
+
+[![CI](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/junaaid96/dev-learning-hub/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../../LICENSE)
 
 A hands-on guide to object-oriented programming with **runnable, commented examples in C++20 and Java 25**,
 tests for every topic, interview questions, exercises with solutions, and a detailed guide on
@@ -9,7 +11,8 @@ tests for every topic, interview questions, exercises with solutions, and a deta
 **[C++ vs Java OOP comparison](docs/CPP_VS_JAVA_OOP.md)**.
 
 ## Website
-📖 Read the guides online at **https://junaaid96.github.io/oop-concepts/**, with search, dark mode, rendered diagrams and the Java and C++ sources inline. The site is built from this repo's Markdown (see [`website/`](website)).
+
+📖 Read this track on the **[Dev Learning Hub site](https://junaaid96.github.io/dev-learning-hub/software-design/oop-concepts/)**, with global search across every track, dark mode, progress tracking, rendered diagrams and the source code inline. The site is built from this Markdown by the repo-level [`website/`](../../../website) folder.
 
 ## Repository layout
 ```
@@ -18,7 +21,6 @@ basics/            # first-steps examples: C++ files + a Java module (src/main/j
 topics/NN_topic/   # in-depth topics: README guide + .cpp + Maven module with Java code and JUnit tests
 docs/              # cross-cutting guides (OOP vs FP, C++ vs Java)
 scripts/run_all.sh # build and run every C++ example, then ./mvnw verify
-website/           # VitePress docs site (GitHub Pages)
 ```
 
 ## Learning path
@@ -84,4 +86,4 @@ c++ -std=c++20 topics/01_four_pillars/pillars.cpp -o pillars && ./pillars
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
-[MIT](LICENSE)
+[MIT](../../../LICENSE)
