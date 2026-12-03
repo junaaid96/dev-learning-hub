@@ -66,13 +66,16 @@ function resolveLink(fromRel, href, image) {
 }
 
 const SAFE_TAGS = 'details|summary|br|sub|sup|kbd|img|a|b|i|p|div|span|table|tr|td|th|thead|tbody|code|pre|hr|ul|ol|li|strong|em|picture|source|figure|figcaption|Badge';
+// Inline code is not v-pre in VitePress: `{{ x }}` would be parsed as a Vue interpolation.
+const escHtml = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inlineCode = (part) => (part.includes('{{') && part.length > 2 ? `<code v-pre>${escHtml(part.slice(1, -1))}</code>` : part);
 function rewrite(md, fromRel) {
   let fence = null;
   return md.split('\n').map((line) => {
     const m = line.match(/^\s*(`{3,}|~{3,})/);
     if (m) { if (!fence) fence = m[1]; else if (m[1].startsWith(fence)) fence = null; return line; }
     if (fence) return line;
-    return line.split(/(`[^`]*`)/).map((part) => (part.startsWith('`') ? part : part
+    return line.split(/(`[^`]*`)/).map((part) => (part.startsWith('`') ? inlineCode(part) : part
       .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (_, bang, text, href, title = '') => `${bang}[${text}](${resolveLink(fromRel, href, bang === '!')}${title})`)
       .replace(/\{\{/g, '&#123;&#123;').replace(/\}\}/g, '&#125;&#125;')
       .replace(new RegExp(`<(?!\\/?(${SAFE_TAGS})\\b)(\\/?[A-Za-z])`, 'g'), '&lt;$2'))).join('');

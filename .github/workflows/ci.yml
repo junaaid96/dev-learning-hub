@@ -1,0 +1,264 @@
+name: ci
+
+# One workflow for the whole hub. A change-detection job decides which track jobs run, so a
+# typo fix in the SQL track doesn't rebuild Angular. Pushes to main touching the workflow itself
+# (or manual runs) run everything.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      react: ${{ steps.f.outputs.react == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      angular: ${{ steps.f.outputs.angular == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      spring: ${{ steps.f.outputs.spring == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      python: ${{ steps.f.outputs.python == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      fastapi: ${{ steps.f.outputs.fastapi == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      sql: ${{ steps.f.outputs.sql == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      dsa: ${{ steps.f.outputs.dsa == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      oop: ${{ steps.f.outputs.oop == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      principles: ${{ steps.f.outputs.principles == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      git: ${{ steps.f.outputs.git == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      linux: ${{ steps.f.outputs.linux == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      http: ${{ steps.f.outputs.http == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      testing: ${{ steps.f.outputs.testing == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      sysdesign: ${{ steps.f.outputs.sysdesign == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+      docker: ${{ steps.f.outputs.docker == 'true' || steps.f.outputs.ci == 'true' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: f
+        with:
+          filters: |
+            ci: ['.github/workflows/ci.yml']
+            react: ['tracks/frontend/javascript-react-nextjs/**']
+            angular: ['tracks/frontend/angular/**']
+            spring: ['tracks/backend/java-spring-boot/**']
+            python: ['tracks/backend/python-oop-django/**']
+            fastapi: ['tracks/backend/fastapi-crud/**']
+            sql: ['tracks/backend/sql-databases/**']
+            dsa: ['tracks/cs-fundamentals/dsa-cpp/**']
+            oop: ['tracks/software-design/oop-concepts/**']
+            principles: ['tracks/software-design/software-principles/**']
+            git: ['tracks/foundations/git-github/**']
+            linux: ['tracks/foundations/linux-terminal/**']
+            http: ['tracks/foundations/http-rest-web-security/**']
+            testing: ['tracks/software-design/testing-strategy/**']
+            sysdesign: ['tracks/software-design/system-design/**']
+            docker: ['tracks/devops/docker-cicd/**']
+
+  react-nextjs:
+    needs: changes
+    if: needs.changes.outputs.react == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/frontend/javascript-react-nextjs } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: tracks/frontend/javascript-react-nextjs/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+
+  angular:
+    needs: changes
+    if: needs.changes.outputs.angular == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/frontend/angular } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: tracks/frontend/angular/package-lock.json }
+      - run: npm ci
+      - run: npm run test:all
+      - run: npm run build:all
+
+  java-spring-boot:
+    needs: changes
+    if: needs.changes.outputs.spring == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/backend/java-spring-boot } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '25', cache: maven, cache-dependency-path: tracks/backend/java-spring-boot/**/pom.xml }
+      - run: ./mvnw -B -ntp verify
+      - name: Build the job-board Docker image
+        run: docker build -f 06-spring-boot/Dockerfile -t job-board:ci .
+
+  python-oop-django:
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/backend/python-oop-django } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with: { enable-cache: true, cache-dependency-glob: tracks/backend/python-oop-django/uv.lock }
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  fastapi-crud:
+    needs: changes
+    if: needs.changes.outputs.fastapi == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: todo_db }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    defaults: { run: { working-directory: tracks/backend/fastapi-crud/backend } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: tracks/backend/fastapi-crud/backend/requirements.txt }
+      - run: pip install -r requirements.txt
+      - name: CRUD smoke test against PostgreSQL
+        run: |
+          uvicorn main:app --port 8000 & 
+          for i in $(seq 1 30); do curl -fs localhost:8000/ >/dev/null && break; sleep 1; done
+          id=$(curl -fs -X POST localhost:8000/todos -H 'Content-Type: application/json' -d '{"title":"ci"}' | python -c 'import sys,json;print(json.load(sys.stdin)["id"])')
+          curl -fs localhost:8000/todos/$id | grep -q '"ci"'
+          curl -fs -X PUT localhost:8000/todos/$id -H 'Content-Type: application/json' -d '{"completed":true}' | grep -q '"completed":true'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X DELETE localhost:8000/todos/$id)" = 204
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/todos/$id)" = 404
+          echo "CRUD smoke test passed"
+
+  sql:
+    needs: changes
+    if: needs.changes.outputs.sql == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - name: Schema, seed, queries, assertions and bulk data
+        run: ./tracks/backend/sql-databases/sql/run.sh --bulk
+
+  dsa-cpp:
+    needs: changes
+    if: needs.changes.outputs.dsa == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./tracks/cs-fundamentals/dsa-cpp/run_all.sh
+
+  oop-concepts:
+    needs: changes
+    if: needs.changes.outputs.oop == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, cxx: g++ }
+          - { os: ubuntu-latest, cxx: clang++ }
+          - { os: macos-latest, cxx: clang++ }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { working-directory: tracks/software-design/oop-concepts } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '25', cache: maven, cache-dependency-path: tracks/software-design/oop-concepts/pom.xml }
+      - run: ./scripts/run_all.sh
+        env: { CXX: '${{ matrix.cxx }}' }
+
+  software-principles:
+    needs: changes
+    if: needs.changes.outputs.principles == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/software-design/software-principles } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: maven, cache-dependency-path: tracks/software-design/software-principles/pom.xml }
+      - run: ./mvnw -B -ntp verify
+
+  git-labs:
+    needs: changes
+    if: needs.changes.outputs.git == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./tracks/foundations/git-github/labs/run_all.sh
+
+  linux-scripts:
+    needs: changes
+    if: needs.changes.outputs.linux == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./tracks/foundations/linux-terminal/scripts/run_tests.sh
+
+  http-examples:
+    needs: changes
+    if: needs.changes.outputs.http == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/foundations/http-rest-web-security/examples } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm test
+
+  testing-strategy:
+    needs: changes
+    if: needs.changes.outputs.testing == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/software-design/testing-strategy/examples } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with: { enable-cache: true, cache-dependency-glob: tracks/software-design/testing-strategy/examples/uv.lock }
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest --cov
+
+  system-design-tools:
+    needs: changes
+    if: needs.changes.outputs.sysdesign == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/software-design/system-design/tools } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: python -m unittest -v
+      - run: python capacity.py && python consistent_hash.py
+
+  docker-cicd:
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tracks/devops/docker-cicd/example-app } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with: { enable-cache: true, cache-dependency-glob: tracks/devops/docker-cicd/example-app/uv.lock }
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - name: Build image and run the Compose smoke test
+        run: ./smoke_test.sh

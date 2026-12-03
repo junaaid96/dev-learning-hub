@@ -41,8 +41,8 @@ sequenceDiagram
   participant A as Tx A (reader)
   participant DB as orders row 4
   participant B as Tx B (writer)
-  A->>DB: BEGIN; SELECT status → 'paid' (version 1)
-  B->>DB: BEGIN; UPDATE status = 'shipped' (creates version 2)
+  A->>DB: BEGIN #59; SELECT status → 'paid' (version 1)
+  B->>DB: BEGIN #59; UPDATE status = 'shipped' (creates version 2)
   A->>DB: SELECT status → still 'paid' (v2 not committed)
   B->>DB: COMMIT
   A->>DB: SELECT status → 'shipped' in READ COMMITTED,<br/>'paid' in REPEATABLE READ

@@ -37,8 +37,8 @@ sequenceDiagram
   participant R as Session store (Redis/DB)
   Note over B,R: Server-side session
   B->>S: POST /login (email, password)
-  S->>R: create session 7f2c → {user: 1, role: admin}
-  S-->>B: Set-Cookie: sid=7f2c; HttpOnly; Secure; SameSite=Lax
+  S->>R: create session 7f2c → (user 1, role admin)
+  S-->>B: Set-Cookie: sid=7f2c #59; HttpOnly #59; Secure #59; SameSite=Lax
   B->>S: GET /orders (Cookie: sid=7f2c)
   S->>R: look up 7f2c
   S-->>B: 200 orders
