@@ -20,7 +20,7 @@ function doReset() { if (confirm('Reset all progress stored in this browser?')) 
       <div><b>{{ tracks.length }}</b><span>tracks</span></div>
       <div><b>{{ pages }}</b><span>pages</span></div>
       <div><b>{{ categories.length }}</b><span>areas</span></div>
-      <div><b>1000+</b><span>interview Q&amp;A</span></div>
+      <div><b>500+</b><span>interview Q&amp;A</span></div>
       <div><b>100%</b><span>free &amp; open source</span></div>
     </section>
 

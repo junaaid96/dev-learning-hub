@@ -184,6 +184,9 @@ for (const f of fs.readdirSync(path.join(WEB, 'pages'))) {
   fs.copyFileSync(path.join(WEB, 'pages', f), path.join(OUT, f));
 }
 
+// Static assets (logo, favicon): with srcDir = content, VitePress serves content/public
+if (fs.existsSync(path.join(WEB, 'public'))) fs.cpSync(path.join(WEB, 'public'), path.join(OUT, 'public'), { recursive: true });
+
 fs.mkdirSync(path.join(WEB, '.vitepress'), { recursive: true });
 fs.writeFileSync(path.join(WEB, '.vitepress/sidebar.generated.json'), JSON.stringify(sidebar, null, 2));
 fs.writeFileSync(path.join(WEB, '.vitepress/tracks.generated.json'), JSON.stringify({ tracks: index, categories, paths }, null, 2));
