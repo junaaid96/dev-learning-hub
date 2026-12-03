@@ -1,0 +1,30 @@
+# docker compose up --build    → http://localhost:8000/docs  (API_PORT=8080 docker compose up to change the host port)
+services:
+  api:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      REDIS_URL: redis://cache:6379/0
+      LOG_LEVEL: INFO
+    depends_on:
+      cache:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cache:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes:
+      - cache-data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  cache-data:

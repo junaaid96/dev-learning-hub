@@ -1,0 +1,21 @@
+[project]
+name = "notes-api"
+version = "1.0.0"
+description = "A tiny FastAPI + Redis service used to teach Docker, Compose and CI/CD."
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["fastapi>=0.120", "uvicorn[standard]>=0.38", "redis>=6.4"]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "httpx2>=2.17", "ruff>=0.14"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
